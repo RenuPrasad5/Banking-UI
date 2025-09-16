@@ -1,18 +1,156 @@
-# ui_web
+## Banking UI (Flutter)
 
 A new Flutter project.
 ## Related Repositories
 - [Backend API](https://github.com/RenuPrasad5/Banking-API)
 
-## Getting Started
+### Features
+- **Customers**: Create customers and list existing customers
+- **Accounts**: Create bank accounts for a customer with an initial deposit; list accounts
+- **Transact**: Deposit, withdraw, and transfer funds between accounts
+- **Transactions**: View a list of recent transactions
+- **Material 3**: Modern look and feel using Flutter Material 3
 
-This project is a starting point for a Flutter application.
+### Screenshots
+Drop images in a `screenshots/` folder at the project root with these names to render automatically on GitHub:
 
-A few resources to get you started if this is your first Flutter project:
+- `screenshots/01-customers.png`
+- `screenshots/02-accounts.png`
+- `screenshots/03-transact.png`
+- `screenshots/04-transactions.png`
 
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
+Below are the placeholders that will display once images are added:
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+![Customers](screenshots/01-customers.png)
+![Accounts](screenshots/02-accounts.png)
+![Transact](screenshots/03-transact.png)
+![Transactions](screenshots/04-transactions.png)
+
+### Tech Stack
+- **Flutter** (Material 3)
+- **Dart** 3.x
+- **http** for REST API calls
+
+### Getting Started
+
+#### Prerequisites
+- Flutter installed and on PATH. Verify with:
+```bash
+flutter --version
+```
+
+#### Install dependencies
+```bash
+flutter pub get
+```
+
+#### Configure API base URL
+The UI expects a backend base URL provided at runtime via Dart define. Default is `http://localhost:8080` (see `lib/env.dart`). You can override it at run/build time using `--dart-define`.
+
+- Web (Chrome):
+```bash
+flutter run -d chrome --dart-define=API_BASE_URL=http://localhost:8080
+```
+
+- Android (example):
+```bash
+flutter run -d android --dart-define=API_BASE_URL=http://10.0.2.2:8080
+```
+Note: When using Android Emulator, `10.0.2.2` points to the host machine.
+
+- iOS Simulator (example):
+```bash
+flutter run -d ios --dart-define=API_BASE_URL=http://localhost:8080
+```
+
+- Windows/macOS/Linux (example):
+```bash
+flutter run -d windows --dart-define=API_BASE_URL=http://localhost:8080
+```
+
+#### Build for release
+- Web:
+```bash
+flutter build web --dart-define=API_BASE_URL=https://your-api.example.com
+```
+Outputs to `build/web`. You can deploy to any static host.
+
+- Android:
+```bash
+flutter build apk --dart-define=API_BASE_URL=https://your-api.example.com
+```
+
+- iOS:
+```bash
+flutter build ios --dart-define=API_BASE_URL=https://your-api.example.com
+```
+
+- Windows/macOS/Linux:
+```bash
+flutter build windows --dart-define=API_BASE_URL=https://your-api.example.com
+```
+
+### App Structure (UI)
+- `lib/main.dart`: All UI tabs and API client
+  - `CustomersTab`: Create and list customers
+  - `AccountsTab`: Create and list accounts
+  - `TransactTab`: Deposit, withdraw, transfer
+  - `TransactionsTab`: List transactions
+- `lib/env.dart`: Reads `API_BASE_URL` from Dart define with a default
+
+### Backend API Contract (expected by UI)
+This UI assumes a REST backend with JSON responses shaped as:
+```json
+{ "message": "...", "data": <payload> }
+```
+
+Endpoints used by the UI:
+- **Customers**
+  - GET `/api/customers`
+    - response: `{ message, data: [ { id, name, email } ] }`
+  - POST `/api/customers?name=...&email=...`
+    - response: `{ message, data: { id, name, email } }`
+
+- **Accounts**
+  - GET `/api/accounts/accounts`
+    - response: `{ message, data: [ { id, accountNumber, balance } ] }`
+  - POST `/api/accounts/accounts`
+    - body: `{ customerId: number, initialDeposit: number }`
+    - response: `{ message, data: { id, accountNumber, balance } }`
+
+- **Transact**
+  - POST `/api/accounts/accounts/{accountNumber}/deposit?amount=...`
+    - response: `{ message, data: { ... } }`
+  - POST `/api/accounts/accounts/{accountNumber}/withdraw?amount=...`
+    - response: `{ message, data: { ... } }`
+  - POST `/api/accounts/transfer`
+    - body: `{ fromAccount: string|number, toAccount: string|number, amount: number }`
+    - response: `{ message, data: { ... } }`
+
+- **Transactions**
+  - GET `/api/transactions`
+    - response: `{ message, data: [ { id, type, accountNumber, amount, timestamp } ] }`
+
+Adjust your backend accordingly or update the UI paths in `lib/main.dart`.
+
+### Development Tips
+- API errors surface as simple messages in the Transact tab
+- For CORS on Web, ensure your backend allows requests from your dev host (e.g., `http://localhost:XXXXX`)
+- Prefer using `--dart-define=API_BASE_URL=...` instead of hardcoding URLs
+
+### Folder Structure
+```
+lib/
+  env.dart
+  main.dart
+web/
+  index.html
+android/ ios/ macos/ linux/ windows/
+  # platform runners generated by Flutter
+```
+
+### License
+Add your preferred license. For example:
+```
+MIT License
+```
