@@ -11,21 +11,6 @@ A new Flutter project.
 - **Transactions**: View a list of recent transactions
 - **Material 3**: Modern look and feel using Flutter Material 3
 
-### Screenshots
-Drop images in a `screenshots/` folder at the project root with these names to render automatically on GitHub:
-
-- `screenshots/01-customers.png`
-- `screenshots/02-accounts.png`
-- `screenshots/03-transact.png`
-- `screenshots/04-transactions.png`
-
-Below are the placeholders that will display once images are added:
-
-![Customers](screenshots/01-customers.png)
-![Accounts](screenshots/02-accounts.png)
-![Transact](screenshots/03-transact.png)
-![Transactions](screenshots/04-transactions.png)
-
 ### Tech Stack
 - **Flutter** (Material 3)
 - **Dart** 3.x
